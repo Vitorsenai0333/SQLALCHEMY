@@ -1,0 +1,16 @@
+from flask_sqlalchemy import SQLAlchemy
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///estoque_papelaria.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+
+class Produto(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    quantidade = db.Column(db.Integer, nullable=False)
+    nome = db.Column(db.String(255), nullable=False)
+    preco = db.Column(db.Float, nullable=False)
+
+
+with app.app_context():
+    db.create_all()
