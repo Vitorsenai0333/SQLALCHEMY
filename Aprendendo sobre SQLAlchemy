@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
@@ -17,7 +17,6 @@ class Produto(db.Model):
 
 with app.app_context():
     db.create_all()
-
 
 @app.route('/produtos', methods=['GET'])
 def listar_produtos():
@@ -49,20 +48,22 @@ def buscar_produto(id):
         "preco": produto.preco
     })
 
+
 @app.route('/produtos', methods=['POST'])
 def criar_produto():
     dados = request.get_json()
 
     novo = Produto(
-        nome = dados["nome"],
-        quantidade = dados["quantidade"],
-        preco = dados ["preco"]
+        nome=dados["nome"],
+        quantidade=dados["quantidade"],
+        preco=dados["preco"]
     )
 
     db.session.add(novo)
     db.session.commit()
 
     return jsonify({"mensagem": "Produto criado"})
+
 
 @app.route('/produtos/<int:id>', methods=['PUT'])
 def atualizar_produto(id):
@@ -77,7 +78,10 @@ def atualizar_produto(id):
     produto.quantidade = dados["quantidade"]
     produto.preco = dados["preco"]
 
+    db.session.commit()
+
     return jsonify({"mensagem": "Produto atualizado"})
+
 
 @app.route('/produtos/<int:id>', methods=['DELETE'])
 def deletar_produto(id):
@@ -90,5 +94,29 @@ def deletar_produto(id):
     db.session.commit()
 
     return jsonify({"mensagem": "Produto removido"})
+
+
+
+@app.route("/")
+def login():
+    return render_template("login.html")
+
+@app.route("/cadastro")
+def cadastro():
+    return render_template("cadastro.html")
+
+@app.route("/denuncia")
+def denuncia():
+    return render_template("denuncia.html")
+
+@app.route("/pokemons")
+def pokemons():
+    return render_template("pokemons.html")
+
+@app.route("/projeto")
+def projeto():
+    return render_template("projeto.html")
+
+
 if __name__ == '__main__':
     app.run(debug=True)
